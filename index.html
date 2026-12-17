@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Üyelik Formu</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17231f;
+      background: #f5f7f4;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --green: #237a58;
+      --green-dark: #185c41;
+      --muted: #68766f;
+      --line: #dce5df;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 40px 20px;
+      background:
+        radial-gradient(ellipse at 12% 10%, #e8f1e9 0, transparent 34%),
+        radial-gradient(ellipse at 90% 90%, #e5eee8 0, transparent 30%),
+        #f5f7f4;
+    }
+
+    .card {
+      width: min(100%, 560px);
+      padding: 42px;
+      border: 1px solid rgba(220, 229, 223, .85);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 24px 70px rgba(27, 55, 41, .09);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--green);
+      font-size: .75rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 2.25rem);
+      letter-spacing: -.045em;
+    }
+
+    .intro {
+      margin: 10px 0 28px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    form { display: grid; gap: 19px; }
+
+    .field { display: grid; gap: 8px; }
+
+    label {
+      font-size: .9rem;
+      font-weight: 650;
+    }
+
+    .required { color: #bc4e43; }
+
+    input, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: none;
+      background: #fbfcfb;
+      color: inherit;
+      font: inherit;
+      transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    input { min-height: 48px; padding: 0 14px; }
+    textarea { min-height: 108px; padding: 12px 14px; resize: vertical; }
+
+    input:focus, textarea:focus {
+      border-color: var(--green);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(35, 122, 88, .12);
+    }
+
+    input::placeholder, textarea::placeholder { color: #9aa69f; }
+
+    .hint {
+      margin: -2px 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+      line-height: 1.45;
+    }
+
+    button {
+      min-height: 50px;
+      margin-top: 3px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--green);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .16s ease, transform .16s ease;
+    }
+
+    button:hover { background: var(--green-dark); }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: 3px solid #9dcab2; outline-offset: 3px; }
+
+    .message {
+      display: none;
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: .9rem;
+      line-height: 1.5;
+    }
+
+    .message.success {
+      display: block;
+      border: 1px solid #c7e4d3;
+      background: #eff8f2;
+      color: #185c41;
+    }
+
+    .message.error {
+      display: block;
+      border: 1px solid #f0c9c4;
+      background: #fff4f2;
+      color: #923e35;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 20px 14px; }
+      .card { padding: 28px 22px; border-radius: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Aramıza katıl</p>
+    <h1>Üyelik Formu</h1>
+    <p class="intro">Üyelik başvurunuzu tamamlamak için bilgilerinizi eksiksiz doldurun.</p>
+
+    <form id="membership-form" novalidate>
+      <div class="field">
+        <label for="first-name">Ad <span class="required" aria-hidden="true">*</span></label>
+        <input id="first-name" name="firstName" type="text" autocomplete="given-name" minlength="3" maxlength="60" placeholder="Adınız" required>
+      </div>
+
+      <div class="field">
+        <label for="last-name">Soyad <span class="required" aria-hidden="true">*</span></label>
+        <input id="last-name" name="lastName" type="text" autocomplete="family-name" minlength="3" maxlength="60" placeholder="Soyadınız" required>
+      </div>
+
+      <div class="field">
+        <label for="national-id">T.C. Kimlik No <span class="required" aria-hidden="true">*</span></label>
+        <input id="national-id" name="nationalId" type="text" inputmode="numeric" autocomplete="off" maxlength="11" pattern="[0-9]{11}" placeholder="11 haneli kimlik numaranız" aria-describedby="id-hint" required>
+        <p class="hint" id="id-hint">Kimlik numarası 11 rakamdan oluşmalıdır.</p>
+      </div>
+
+      <div class="field">
+        <label for="birth-date">Doğum Tarihi <span class="required" aria-hidden="true">*</span></label>
+        <input id="birth-date" name="birthDate" type="date" autocomplete="bday" required>
+        <p class="hint">Üyelik için 18 yaşını doldurmuş olmalısınız.</p>
+      </div>
+
+      <div class="field">
+        <label for="address">Adres</label>
+        <textarea id="address" name="address" autocomplete="street-address" maxlength="500" placeholder="Adresinizi yazın (isteğe bağlı)"></textarea>
+      </div>
+
+      <p class="message" id="form-message" role="status" aria-live="polite"></p>
+      <button type="submit">Başvuruyu Gönder</button>
+    </form>
+  </main>
+
+  <script>
+    const form = document.querySelector("#membership-form");
+    const nationalIdInput = document.querySelector("#national-id");
+    const birthDateInput = document.querySelector("#birth-date");
+    const message = document.querySelector("#form-message");
+
+    nationalIdInput.addEventListener("input", () => {
+      nationalIdInput.value = nationalIdInput.value.replace(/\D/g, "").slice(0, 11);
+      nationalIdInput.setCustomValidity("");
+    });
+
+    function isValidNationalId(value) {
+      if (!/^[1-9]\d{10}$/.test(value)) return false;
+
+      const digits = Array.from(value, Number);
+      const oddSum = digits[0] + digits[2] + digits[4] + digits[6] + digits[8];
+      const evenSum = digits[1] + digits[3] + digits[5] + digits[7];
+      const tenthDigit = (oddSum * 7 - evenSum) % 10;
+      const eleventhDigit = digits.slice(0, 10).reduce((sum, digit) => sum + digit, 0) % 10;
+
+      return digits[9] === tenthDigit && digits[10] === eleventhDigit;
+    }
+
+    function hasTurnedEighteen(dateValue) {
+      if (!dateValue) return false;
+
+      const [year, month, day] = dateValue.split("-").map(Number);
+      const today = new Date();
+      const latestBirthDate = new Date(
+        today.getFullYear() - 18,
+        today.getMonth(),
+        today.getDate()
+      );
+      const birthDate = new Date(year, month - 1, day);
+
+      return birthDate <= latestBirthDate && birthDate.getFullYear() === year &&
+        birthDate.getMonth() === month - 1 && birthDate.getDate() === day;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      message.className = "message";
+      message.textContent = "";
+      nationalIdInput.setCustomValidity("");
+      birthDateInput.setCustomValidity("");
+
+      if (!form.reportValidity()) return;
+
+      const firstName = form.elements.firstName.value.trim();
+      const lastName = form.elements.lastName.value.trim();
+      if (firstName.length < 3 || lastName.length < 3) {
+        message.className = "message error";
+        message.textContent = "Ad ve soyad en az 3 karakter olmalıdır.";
+        return;
+      }
+
+      if (!isValidNationalId(nationalIdInput.value)) {
+        nationalIdInput.setCustomValidity("Geçerli bir 11 haneli T.C. kimlik numarası girin.");
+        nationalIdInput.reportValidity();
+        return;
+      }
+
+      if (!hasTurnedEighteen(birthDateInput.value)) {
+        birthDateInput.setCustomValidity("Üyelik için 18 yaşını doldurmuş olmalısınız.");
+        birthDateInput.reportValidity();
+        return;
+      }
+
+      message.className = "message success";
+      message.textContent = "Bilgileriniz doğrulandı. Bu örnek form başvuruyu bir sunucuya göndermez.";
+      form.reset();
+    });
+  </script>
+</body>
+</html>
